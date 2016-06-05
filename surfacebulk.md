@@ -30,7 +30,8 @@ mesh.Curve(order)
 # inside the bulk:
 Vbulk = H1(mesh, order=order)
 # on the surface:
-Vsurface = H1(mesh, order=order, flags={"definedon": [], "definedonbound": [1], "dirichlet": [1]})
+Vsurface = H1(mesh, order=order, flags={"definedon": [], "definedonbound": [1],
+                                        "dirichlet": [1]})
 
 # construct compound finite element space
 fes = FESpace([Vbulk, Vsurface])
